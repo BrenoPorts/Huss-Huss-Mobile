@@ -281,14 +281,6 @@ class FreeplayState extends MusicBeatState
 					holdTime = 0;
 				}
 
-				#if mobile
-				MobileControls.handleList(this, cast grpSongs.members, curSelected, function(change:Int)
-				{
-					changeSelection(change);
-					holdTime = 0;
-				});
-				#end
-
 				if(controls.UI_DOWN || controls.UI_UP)
 				{
 					var checkLastHold:Int = Math.floor((holdTime - 0.5) * 10);
@@ -305,6 +297,14 @@ class FreeplayState extends MusicBeatState
 					changeSelection(-shiftMult * FlxG.mouse.wheel, false);
 				}
 			}
+
+			#if mobile
+			MobileControls.handleList(this, cast grpSongs.members, curSelected, function(change:Int)
+			{
+				changeSelection(change);
+				holdTime = 0;
+			});
+			#end
 
 			if (controls.UI_LEFT_P)
 			{
