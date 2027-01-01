@@ -43,7 +43,8 @@ class LoadingState extends MusicBeatState
 
 	static var originalBitmapKeys:Map<String, String> = [];
 	static var requestedBitmaps:Map<String, BitmapData> = [];
-	static var mutex:Mutex;
+	static final mutex:Mutex = new Mutex();
+	static var loadSession:Int = 0;
 	static var threadPool:FixedThreadPool = null;
 
 	function new(target:FlxState, stopMusic:Bool)
@@ -338,20 +339,25 @@ class LoadingState extends MusicBeatState
 		FlxTransitionableState.skipNextTransIn = true;
 		if (threadPool != null) threadPool.shutdown(); // kill all workers safely
 		threadPool = null;
-		mutex = null;
 	}
 
 	public static function checkLoaded():Bool
 	{
-		for (key => bitmap in requestedBitmaps)
+		mutex.acquire();
+		var bitmaps:Map<String, BitmapData> = requestedBitmaps;
+		var bitmapKeys:Map<String, String> = originalBitmapKeys;
+		var finished:Bool = (loaded >= loadMax && initialThreadCompleted);
+		requestedBitmaps = [];
+		originalBitmapKeys = [];
+		mutex.release();
+
+		for (key => bitmap in bitmaps)
 		{
-			if (bitmap != null && Paths.cacheBitmap(originalBitmapKeys.get(key), bitmap) != null) {} //trace('finished preloading image $key');
+			if (bitmap != null && Paths.cacheBitmap(bitmapKeys.get(key), bitmap) != null) {} //trace('finished preloading image $key');
 			else trace('failed to cache image $key');
 		}
-		requestedBitmaps.clear();
-		originalBitmapKeys.clear();
 		// trace('we checked if loaded');
-		return (loaded >= loadMax && initialThreadCompleted);
+		return finished;
 	}
 
 	public static function loadNextDirectory()
@@ -406,6 +412,13 @@ class LoadingState extends MusicBeatState
 		if (music != null) musicToPrepare = musicToPrepare.concat(music);
 	}
 
+	static function addToPrepare(list:Array<String>, asset:String):Void
+	{
+		mutex.acquire();
+		list.push(asset);
+		mutex.release();
+	}
+
 	static var initialThreadCompleted:Bool = true;
 	static var dontPreloadDefaultVoices:Bool = false;
 	static function _startPool()
@@ -445,8 +458,11 @@ class LoadingState extends MusicBeatState
 		var threadsMax:Int = 0;
 		function completedThread()
 		{
+			mutex.acquire();
 			threadsCompleted++;
-			if(threadsCompleted == threadsMax)
+			var finished:Bool = (threadsCompleted == threadsMax);
+			mutex.release();
+			if(finished)
 			{
 				clearInvalids();
 				startThreads();
@@ -573,33 +589,31 @@ class LoadingState extends MusicBeatState
 					songsToPrepare.push(prefixVocals);
 			}
 
-			if (player2 != player1)
+			var loadPlayer2:Bool = (player2 != player1);
+			var loadGf:Bool = (!stageData.hide_girlfriend && gfVersion != player2 && gfVersion != player1);
+			threadsMax = 1 + (loadPlayer2 ? 1 : 0) + (loadGf ? 1 : 0);
+
+			if (loadPlayer2)
 			{
-				threadsMax++;
 				threadPool.run(() -> {
 					try { preloadCharacter(player2, prefixVocals); } catch (e:Dynamic) {}
 					completedThread();
 				});
 			}
-			if (!stageData.hide_girlfriend && gfVersion != player2 && gfVersion != player1)
+			if (loadGf)
 			{
-				threadsMax++;
 				threadPool.run(() -> {
 					try { preloadCharacter(gfVersion); } catch (e:Dynamic) {}
 					completedThread();
 				});
 			}
 
-			if(threadsCompleted == threadsMax)
-			{
-				clearInvalids();
-				startThreads();
-				initialThreadCompleted = true;
-			}
+			completedThread();
 			return true;
 		}, isIntrusive))
 		.onError((err:Dynamic) -> {
 			trace('ERROR! while preparing song: $err');
+			initialThreadCompleted = true;
 		});
 	}
 
@@ -659,9 +673,11 @@ class LoadingState extends MusicBeatState
 
 	public static function startThreads()
 	{
-		mutex = new Mutex();
+		mutex.acquire();
+		loadSession++;
 		loadMax = imagesToPrepare.length + soundsToPrepare.length + musicToPrepare.length + songsToPrepare.length;
 		loaded = 0;
+		mutex.release();
 
 		//then start threads
 		_threadFunc();
@@ -681,6 +697,7 @@ class LoadingState extends MusicBeatState
 	static function initThread(func:Void->Dynamic, traceData:String)
 	{
 		// trace('scheduled $func in threadPool');
+		var session:Int = loadSession;
 		#if debug
 		var threadSchedule = Sys.time();
 		#end
@@ -701,9 +718,9 @@ class LoadingState extends MusicBeatState
 			catch(e:Dynamic) {
 				trace('ERROR! fail on preloading $traceData: $e');
 			}
-			// mutex.acquire();
-			loaded++;
-			// mutex.release();
+			mutex.acquire();
+			if (session == loadSession) loaded++;
+			mutex.release();
 		});
 	}
 
@@ -732,7 +749,7 @@ class LoadingState extends MusicBeatState
 				var split:Array<String> = img.split(',');
 				for (file in split)
 				{
-					imagesToPrepare.push(file.trim());
+					addToPrepare(imagesToPrepare, file.trim());
 				}
 			}
 			#if flxanimate
@@ -746,7 +763,7 @@ class LoadingState extends MusicBeatState
 					if(Paths.fileExists('images/$img/spritemap$st.png', IMAGE))
 					{
 						//trace('found Sprite PNG');
-						imagesToPrepare.push('$img/spritemap$st');
+						addToPrepare(imagesToPrepare, '$img/spritemap$st');
 						break;
 					}
 				}
@@ -755,7 +772,7 @@ class LoadingState extends MusicBeatState
 	
 			if (prefixVocals != null && character.vocals_file != null && character.vocals_file.length > 0)
 			{
-				songsToPrepare.push(prefixVocals + "-" + character.vocals_file);
+				addToPrepare(songsToPrepare, prefixVocals + "-" + character.vocals_file);
 				if(char == PlayState.SONG.player1) dontPreloadDefaultVoices = true;
 			}
 		}
