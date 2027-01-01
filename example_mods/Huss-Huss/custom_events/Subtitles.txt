@@ -1,0 +1,2 @@
+Value 1: color
+Value 2: text, duration

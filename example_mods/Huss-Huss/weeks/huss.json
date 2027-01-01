@@ -1,0 +1,25 @@
+{
+  "songs": [[
+    "Huss",
+    "huss",
+    [
+      146,
+      113,
+      253
+    ]
+  ]],
+  "weekCharacters": [
+    "",
+    "",
+    ""
+  ],
+  "weekBackground": "stage",
+  "weekBefore": "",
+  "storyName": "VS HUSS",
+  "weekName": "Vs huss",
+  "startUnlocked": true,
+  "hiddenUntilUnlocked": false,
+  "hideStoryMode": false,
+  "hideFreeplay": false,
+  "difficulties": "Normal"
+}

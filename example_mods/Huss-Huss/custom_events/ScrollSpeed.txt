@@ -1,0 +1,2 @@
+Value 1: scroll, ease
+Value 2: duration, absolute

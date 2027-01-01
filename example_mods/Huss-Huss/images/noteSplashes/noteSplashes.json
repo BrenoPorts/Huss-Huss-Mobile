@@ -1,0 +1,120 @@
+{
+	"animations": {
+		"blue2": {
+			"offsets": [
+				-27,
+				-30
+			],
+			"noteData": 5,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash blue 2 VGPH Mods",
+			"indices": [],
+			"name": "blue2"
+		},
+		"purple": {
+			"offsets": [
+				-31,
+				-12
+			],
+			"noteData": 0,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash purple 1 VGPH Mods",
+			"indices": [],
+			"name": "purple"
+		},
+		"red": {
+			"offsets": [
+				-42,
+				-29
+			],
+			"noteData": 3,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash red 1 VGPH Mods",
+			"indices": [],
+			"name": "red"
+		},
+		"red2": {
+			"offsets": [
+				-33,
+				-30
+			],
+			"noteData": 7,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash red 2 VGPH Mods",
+			"indices": [],
+			"name": "red2"
+		},
+		"blue": {
+			"offsets": [
+				-37,
+				-25
+			],
+			"noteData": 1,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash blue 1 VGPH Mods",
+			"indices": [],
+			"name": "blue"
+		},
+		"purple2": {
+			"prefix": "note splash purple 2 VGPH Mods",
+			"offsets": [
+				-31,
+				-12
+			],
+			"indices": [],
+			"fps": [
+				22,
+				26
+			],
+			"name": "purple2",
+			"noteData": 4
+		},
+		"green": {
+			"offsets": [
+				-42,
+				-25
+			],
+			"noteData": 2,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash green 1 VGPH Mods",
+			"indices": [],
+			"name": "green"
+		},
+		"green2": {
+			"offsets": [
+				-33,
+				-24
+			],
+			"noteData": 6,
+			"fps": [
+				22,
+				26
+			],
+			"prefix": "note splash green 2 VGPH Mods",
+			"indices": [],
+			"name": "green2"
+		}
+	},
+	"allowRGB": false,
+	"allowPixel": true,
+	"rgb": null,
+	"scale": 1
+}

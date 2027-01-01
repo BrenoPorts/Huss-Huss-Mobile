@@ -1,0 +1,2 @@
+Value 1: color, camera
+Value 2: steps

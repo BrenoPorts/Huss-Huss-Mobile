@@ -3,7 +3,7 @@
 	<!-- _________________________ Application Settings _________________________ -->
 
 	<app title="Friday Night Funkin': Psych Engine" file="PsychEngine" packageName="com.shadowmario.psychengine" package="com.shadowmario.psychengine" main="Main" version="0.2.8" company="ShadowMario" />
-	<app title="FNF: Psych Engine" file="PsychEngine" packageName="com.psychengine.breno" package="com.psychengine.breno" version="1.0.4" if="mobile" />
+	<app title="FNF: Huss Huss" file="HussHuss" packageName="com.husshuss.breno" package="com.husshuss.breno" version="1.0.4" if="mobile" />
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
@@ -34,7 +34,6 @@
 	<define name="PSYCH_WATERMARKS"/> <!-- DELETE THIS TO REMOVE THE PSYCH LOGO FROM LOADING SCREEN -->
 
 	<section if="mobile">
-		<define name="BASE_GAME_FILES" />
 		<define name="VIDEOS_ALLOWED" />
 	</section>
 
@@ -63,17 +62,7 @@
 	<architecture exclude="x86" if="android" />
 
 	<section if="android">
-		<java path="source/mobile/android/java" />
 		<config:android permission="android.permission.VIBRATE" />
-		<config:android>
-			<application>
-				<provider android:name="psychengine.provider.DataFolderProvider" android:authorities="com.psychengine.breno.docprovider" android:grantUriPermissions="true" android:exported="true" android:permission="android.permission.MANAGE_DOCUMENTS">
-					<intent-filter>
-						<action android:name="android.content.action.DOCUMENTS_PROVIDER" />
-					</intent-filter>
-				</provider>
-			</application>
-		</config:android>
 	</section>
 
 	<config:ios deployment="16.0" non-exempt-encryption="false" if="ios" />
@@ -126,7 +115,7 @@
 	<define name="CHECK_FOR_UPDATES" if="desktop officialBuild"/>
 
 	<section if="mobile">
-		<assets path='example_mods' rename='mods' embed='false' />
+		<assets path='example_mods' rename='mods' embed='false' exclude='readme.txt|*.zip' />
 	</section>
 
 	<section if="MODS_ALLOWED" unless="mobile">
@@ -238,8 +227,9 @@
 
 	<assets path='art/icons/iconOG.png' rename='icon.png' if="linux || mac" />
 	
-	<icon path="art/icons/icon16.png" size='16'/>
-	<icon path="art/icons/icon32.png" size='32'/>
-	<icon path="art/icons/icon64.png" size='64'/>
-	<icon path="art/icons/iconOG.png" />
+	<icon path="art/icons/icon16.png" size='16' unless="ios" />
+	<icon path="art/icons/icon32.png" size='32' unless="ios" />
+	<icon path="art/icons/icon64.png" size='64' unless="ios" />
+	<icon path="art/icons/iconOG.png" unless="ios" />
+	<icon path="art/icons/iconIOS.png" if="ios" />
 </project>

@@ -1,0 +1,12 @@
+{
+  "name": "VS HUSS",
+  "description": "Port By VGPH Mods Plus",
+  "restart": false,
+  "runsGlobally": false,
+  "color": [
+    170,
+    0,
+    255
+  ],
+  "iconFramerate": 10
+}

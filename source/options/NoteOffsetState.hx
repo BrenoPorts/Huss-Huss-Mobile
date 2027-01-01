@@ -35,6 +35,19 @@ class NoteOffsetState extends MusicBeatState
 	var controllerPointer:FlxSprite;
 	var _lastControllerMode:Bool = false;
 
+	#if !BASE_GAME_FILES
+	function addBackyard(name:String, x:Float, y:Float, scroll:Float, scaleX:Float, scaleY:Float):Void
+	{
+		var image:String = 'stages/backyard/$name';
+		if(!Paths.fileExists('images/$image.png', IMAGE)) return;
+
+		var sprite:BGSprite = new BGSprite(image, x, y, scroll, scroll);
+		sprite.scale.set(scaleX, scaleY);
+		sprite.updateHitbox();
+		add(sprite);
+	}
+	#end
+
 	override public function create()
 	{
 		#if DISCORD_ALLOWED
@@ -59,7 +72,12 @@ class NoteOffsetState extends MusicBeatState
 
 		// Stage
 		Paths.setCurrentLevel(stageDirectory);
+		#if BASE_GAME_FILES
 		new BackgroundStage();
+		#else
+		addBackyard('back', -864.11, -279.44, 0.4, 1.8, 2.02);
+		addBackyard('front', -805.41, -4.64, 1, 1.8, 1.8);
+		#end
 
 		// Characters
 		gf = new Character(400, 130, 'gf');

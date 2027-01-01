@@ -14,7 +14,6 @@ class OptionsState extends MusicBeatState
 		'Visuals',
 		'Gameplay'
 		#if TRANSLATIONS_ALLOWED , 'Language' #end
-		#if android , 'Open Data Folder' #end
 	];
 	private var grpOptions:FlxTypedGroup<Alphabet>;
 	private static var curSelected:Int = 0;
@@ -27,10 +26,6 @@ class OptionsState extends MusicBeatState
 			#if mobile
 			case 'Mobile Options':
 				openSubState(new options.MobileOptionsSubState());
-			#end
-			#if android
-			case 'Open Data Folder':
-				StorageUtil.openDataFolder();
 			#end
 			case 'Note Colors':
 				openSubState(new options.NotesColorSubState());

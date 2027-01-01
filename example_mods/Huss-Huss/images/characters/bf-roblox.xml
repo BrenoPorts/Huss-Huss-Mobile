@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="bf-roblox.png">
+	<!-- Optimize By VGPH Mods Ofc Duh-->
+	<SubTexture name="DOWN instance 10000" x="1876" y="0" width="437" height="418" frameX="0" frameY="-10" frameWidth="418" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN instance 10001" x="0" y="843" width="441" height="401" frameX="-8" frameY="-6" frameWidth="418" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN instance 10002" x="0" y="843" width="441" height="401" frameX="-8" frameY="-6" frameWidth="418" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN instance 10003" x="447" y="1640" width="447" height="382" frameX="-19" frameY="0" frameWidth="418" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN miss instance 10000" x="0" y="423" width="437" height="418" frameX="-1" frameY="-10" frameWidth="419" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN miss instance 10001" x="443" y="843" width="441" height="401" frameX="-9" frameY="-6" frameWidth="419" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN miss instance 10002" x="443" y="843" width="441" height="401" frameX="-9" frameY="-6" frameWidth="419" frameHeight="447" rotated="true" />
+	<SubTexture name="DOWN miss instance 10003" x="895" y="1640" width="447" height="382" frameX="-19" frameY="0" frameWidth="419" frameHeight="447" rotated="true" />
+	<SubTexture name="LEFT instance 10000" x="0" y="0" width="467" height="422" frameX="0" frameY="-1" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT instance 10001" x="1406" y="0" width="468" height="419" frameX="-15" frameY="0" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT instance 10002" x="1406" y="0" width="468" height="419" frameX="-15" frameY="0" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT instance 10003" x="909" y="423" width="468" height="415" frameX="-23" frameY="0" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT miss instance 10000" x="469" y="0" width="466" height="422" frameX="0" frameY="-2" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT miss instance 10001" x="937" y="0" width="468" height="419" frameX="-15" frameY="0" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT miss instance 10002" x="937" y="0" width="468" height="419" frameX="-15" frameY="0" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="LEFT miss instance 10003" x="439" y="423" width="469" height="415" frameX="-23" frameY="0" frameWidth="437" frameHeight="469" rotated="true" />
+	<SubTexture name="RIGHT instance 10000" x="947" y="1246" width="470" height="390" frameX="-4" frameY="0" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT instance 10001" x="1816" y="1640" width="470" height="379" frameX="0" frameY="0" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT instance 10002" x="1816" y="1640" width="470" height="379" frameX="0" frameY="0" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT instance 10003" x="0" y="2027" width="470" height="376" frameX="-3" frameY="-1" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT miss instance 10000" x="1418" y="1246" width="469" height="390" frameX="-5" frameY="-3" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT miss instance 10001" x="1344" y="1640" width="470" height="380" frameX="0" frameY="0" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT miss instance 10002" x="1344" y="1640" width="470" height="380" frameX="0" frameY="0" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="RIGHT miss instance 10003" x="475" y="1246" width="470" height="392" frameX="-3" frameY="0" frameWidth="395" frameHeight="471" rotated="true" />
+	<SubTexture name="UP instance 10000" x="1378" y="423" width="489" height="402" frameX="0" frameY="0" frameWidth="401" frameHeight="489" rotated="true" />
+	<SubTexture name="UP instance 10001" x="885" y="843" width="481" height="393" frameX="-2" frameY="-8" frameWidth="401" frameHeight="489" rotated="true" />
+	<SubTexture name="UP instance 10002" x="885" y="843" width="481" height="393" frameX="-2" frameY="-8" frameWidth="401" frameHeight="489" rotated="true" />
+	<SubTexture name="UP instance 10003" x="1849" y="843" width="473" height="393" frameX="-5" frameY="-15" frameWidth="401" frameHeight="489" rotated="true" />
+	<SubTexture name="UP miss instance 10000" x="1868" y="423" width="489" height="402" frameX="0" frameY="0" frameWidth="402" frameHeight="489" rotated="true" />
+	<SubTexture name="UP miss instance 10001" x="1367" y="843" width="481" height="393" frameX="-2" frameY="-8" frameWidth="402" frameHeight="489" rotated="true" />
+	<SubTexture name="UP miss instance 10002" x="1367" y="843" width="481" height="393" frameX="-2" frameY="-8" frameWidth="402" frameHeight="489" rotated="true" />
+	<SubTexture name="UP miss instance 10003" x="0" y="1246" width="473" height="392" frameX="-5" frameY="-15" frameWidth="402" frameHeight="489" rotated="true" />
+	<SubTexture name="idle instance 10000" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10001" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10002" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10003" x="932" y="2027" width="454" height="375" frameX="-12" frameY="-7" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10004" x="932" y="2027" width="454" height="375" frameX="-12" frameY="-7" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10005" x="0" y="1640" width="445" height="386" frameX="0" frameY="-17" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10006" x="0" y="1640" width="445" height="386" frameX="0" frameY="-17" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10007" x="1888" y="1246" width="456" height="387" frameX="-5" frameY="-7" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10008" x="1888" y="1246" width="456" height="387" frameX="-5" frameY="-7" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10009" x="471" y="2027" width="460" height="375" frameX="-14" frameY="-3" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10010" x="471" y="2027" width="460" height="375" frameX="-14" frameY="-3" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10011" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10012" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10013" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10014" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10015" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10016" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10017" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10018" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10019" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10020" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10021" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10022" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+	<SubTexture name="idle instance 10023" x="1388" y="2027" width="462" height="373" frameX="-15" frameY="0" frameWidth="393" frameHeight="463" rotated="true" />
+</TextureAtlas>

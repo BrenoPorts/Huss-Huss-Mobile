@@ -39,8 +39,6 @@ class FileSystem
 			for (id in Assets.list())
 			{
 				var asset:String = normalize(id);
-				if (asset.startsWith('mods/'))
-					continue;
 				builtFiles.set(asset, true);
 				var parent:String = '';
 				for (part in asset.split('/'))
@@ -83,7 +81,7 @@ class FileSystem
 
 	public static function nativePath(path:String):String
 	{
-		if (path == null || path.startsWith('/'))
+		if (path == null || path.startsWith('/') || !sys.FileSystem.exists(path))
 			return path;
 		return haxe.io.Path.join([Sys.getCwd(), normalize(path)]);
 	}

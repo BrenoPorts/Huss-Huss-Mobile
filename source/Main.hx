@@ -74,7 +74,6 @@ class Main extends Sprite
 		// Credits to MAJigsaw77 (he's the og author for this code)
 		#if mobile
 		StorageUtil.init();
-		mobile.LogHandler.init();
 		mobile.CrashHandler.init();
 		#end
 		#if VIDEOS_ALLOWED

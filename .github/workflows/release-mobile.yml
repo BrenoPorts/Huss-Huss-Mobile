@@ -65,7 +65,7 @@ jobs:
       - name: Downloading builds
         uses: actions/download-artifact@v8
         with:
-          pattern: PsychEngine-*
+          pattern: HussHuss-*
           path: release
           merge-multiple: true
 
@@ -74,9 +74,9 @@ jobs:
           VERSION=$(grep -oP '<app title="FNF: [^>]*\bversion="\K[^"]+' Project.xml | head -n 1)
           [ -n "$TAG" ] || TAG="v$VERSION-mobile-${GITHUB_SHA::7}"
           git check-ref-format "refs/tags/$TAG"
-          [ -n "$TITLE" ] || TITLE="Psych Engine Mobile $TAG"
+          [ -n "$TITLE" ] || TITLE="FNF: Huss Huss $TAG"
           cd release
-          for FILE in PsychEngine*; do mv "$FILE" "${FILE/PsychEngine/PsychEngine-$TAG}"; done
+          for FILE in HussHuss*; do mv "$FILE" "${FILE/HussHuss/HussHuss-$TAG}"; done
           sha256sum * > SHA256SUMS.txt
           FLAGS=()
           [ "${{ inputs.prerelease }}" = "true" ] && FLAGS+=(--prerelease)

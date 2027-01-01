@@ -1,0 +1,124 @@
+{
+    "animations": [
+        {
+            "offsets": [
+                -100,
+                -100
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "idle",
+            "indices": [],
+            "name": "idle instance 1"
+        },
+        {
+            "offsets": [
+                -98,
+                -116
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singDOWN",
+            "indices": [],
+            "name": "DOWN instance 1"
+        },
+        {
+            "offsets": [
+                -81,
+                -91
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singRIGHT",
+            "indices": [],
+            "name": "RIGHT instance 1"
+        },
+        {
+            "offsets": [
+                -98,
+                -93
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singLEFT",
+            "indices": [],
+            "name": "LEFT instance 1"
+        },
+        {
+            "offsets": [
+                -84,
+                -68
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singUP",
+            "indices": [],
+            "name": "UP instance 1"
+        },
+        {
+            "offsets": [
+                -82,
+                -71
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singUPmiss",
+            "indices": [],
+            "name": "UP miss"
+        },
+        {
+            "offsets": [
+                -97,
+                -118
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singDOWNmiss",
+            "indices": [],
+            "name": "DOWN miss"
+        },
+        {
+            "offsets": [
+                -99,
+                -92
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singLEFTmiss",
+            "indices": [],
+            "name": "LEFT miss"
+        },
+        {
+            "offsets": [
+                -85,
+                -88
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singRIGHTmiss",
+            "indices": [],
+            "name": "RIGHT miss"
+        }
+    ],
+    "image": "characters/bf-roblox",
+    "position": [
+        -78.8,
+        162.7
+    ],
+    "healthicon": "bf-roblox",
+    "flip_x": false,
+    "healthbar_colors": [
+        49,
+        176,
+        209
+    ],
+    "camera_position": [
+        -47.5,
+        126.3
+    ],
+    "sing_duration": 3.636,
+    "scale": 1.2000000000000002,
+    "no_antialiasing": false,
+    "vocals_file": "",
+    "_editor_isPlayer": true
+}

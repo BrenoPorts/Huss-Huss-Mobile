@@ -1,16 +1,11 @@
 package mobile;
 
 import haxe.CallStack;
-import haxe.io.Path;
 import openfl.Lib;
 import openfl.events.UncaughtErrorEvent;
-import sys.FileSystem;
-import sys.io.File;
 
 class CrashHandler
 {
-	static inline var CRASH_FOLDER:String = "logs";
-
 	public static function init():Void{
 		Lib.current.loaderInfo.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR, onUncaughtError);
 		#if cpp
@@ -35,14 +30,10 @@ class CrashHandler
 		}
 
 		var text:String = "Uncaught Error: " + message + "\n\n" + lines.join("\n");
-		LogHandler.write(text);
-		var file:String = save(text);
-		if(file != null){
-			text += "\n\nSaved to: " + file;
-		}
+		Sys.println(text);
 
 		try{
-			Lib.application.window.alert(text, "Psych Engine crashed");
+			Lib.application.window.alert(text, "FNF: Huss Huss crashed");
 		}
 		catch(e){}
 		Sys.exit(1);
@@ -56,21 +47,6 @@ class CrashHandler
 			case Module(module): module;
 			case CFunction: "C function";
 			default: Std.string(item);
-		}
-	}
-
-	static function save(text:String):Null<String>{
-		try{
-			if(!FileSystem.exists(CRASH_FOLDER)){
-				FileSystem.createDirectory(CRASH_FOLDER);
-			}
-			var date:String = DateTools.format(Date.now(), "%Y-%m-%d_%H-%M-%S");
-			var file:String = Path.join([CRASH_FOLDER, "PsychEngine_" + date + ".txt"]);
-			File.saveContent(file, text + "\n");
-			return Path.join([Sys.getCwd(), file]);
-		}
-		catch(e){
-			return null;
 		}
 	}
 }

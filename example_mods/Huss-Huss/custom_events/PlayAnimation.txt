@@ -1,0 +1,1 @@
+Play animation: value1 = target (dad/bf/gf/sprite tag) value2 = anim,force

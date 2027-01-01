@@ -1,0 +1,91 @@
+{
+    "animations": [
+        {
+            "offsets": [
+                -100,
+                -100
+            ],
+            "loop": true,
+            "fps": 24,
+            "anim": "idle",
+            "indices": [],
+            "name": "Idle instance 1"
+        },
+        {
+            "offsets": [
+                -160.2,
+                -92.6
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singDOWN",
+            "indices": [],
+            "name": "Down instance 1"
+        },
+        {
+            "offsets": [
+                -116,
+                -94.6
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singRIGHT",
+            "indices": [],
+            "name": "Right instance 1"
+        },
+        {
+            "offsets": [
+                -167.4,
+                -95.8
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singLEFT",
+            "indices": [],
+            "name": "Left instance 1"
+        },
+        {
+            "offsets": [
+                -153.6,
+                44.80000000000001
+            ],
+            "loop": false,
+            "fps": 24,
+            "anim": "singUP",
+            "indices": [],
+            "name": "Up instance 1"
+        },
+        {
+            "offsets": [
+                -192,
+                -122
+            ],
+            "loop": true,
+            "fps": 24,
+            "anim": "sad",
+            "indices": [],
+            "name": "Sad"
+        }
+    ],
+    "image": "characters/asasasasas",
+    "position": [
+        -119.9,
+        179.1
+    ],
+    "healthicon": "huss",
+    "flip_x": false,
+    "healthbar_colors": [
+        175,
+        102,
+        206
+    ],
+    "camera_position": [
+        142.1,
+        11.5
+    ],
+    "sing_duration": 3.636,
+    "scale": 1.2000000000000002,
+    "no_antialiasing": false,
+    "vocals_file": "",
+    "_editor_isPlayer": false
+}
